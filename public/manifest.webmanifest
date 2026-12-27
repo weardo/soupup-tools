@@ -1,0 +1,17 @@
+{
+  "name": "soupup tools — Free Offline Phone Utilities",
+  "short_name": "soupup tools",
+  "description": "Zero-upload offline tools for photos, PDFs, privacy redaction, reels, QR codes, and audio.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
