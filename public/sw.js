@@ -1,10 +1,16 @@
-const CACHE_NAME = "soupup-tools-v4";
+const CACHE_NAME = "soupup-tools-v6";
 const PRECACHE = [
   "/",
   "/styles.css",
   "/icon.svg",
   "/manifest.webmanifest",
   "/js/app.js",
+  "/js/tool-medical.js",
+  "/js/tool-ocr.js",
+  "/js/tool-transcribe.js",
+  "/js/tool-docsearch.js",
+  "/js/tool-audioclean.js",
+  "/js/tool-chromakey.js",
   "/js/tool-photo.js",
   "/js/tool-redact.js",
   "/js/tool-pdf.js",
@@ -18,6 +24,16 @@ const PRECACHE = [
   "/js/tool-seller.js",
   "/js/tool-recorder.js",
   "/js/tool-data.js",
+  "/js/tool-emi.js",
+  "/js/tool-salary.js",
+  "/js/tool-share.js",
+  "/js/tool-date.js",
+  "/js/tool-gpa.js",
+  "/js/tool-countdown.js",
+  "/js/tool-timer.js",
+  "/js/tool-password.js",
+  "/js/tool-notepad.js",
+  "/js/tool-tictactoe.js",
   "/vendor/pdf-lib.min.js",
   "/vendor/pdf.min.mjs",
   "/vendor/pdf.worker.min.mjs",
@@ -50,7 +66,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first for immutable vendored libraries; network-first (offline fallback) for app code
   if (url.pathname.startsWith("/vendor/")) {
     event.respondWith(
       caches.match(event.request).then((cached) => {

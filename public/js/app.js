@@ -1,34 +1,47 @@
 /**
- * soupup tools — Lightweight Offline SPA Router & Shared Utilities (13 Zero-Upload Tools)
+ * soupup tools — Ultra-Fast Lazy-Loaded Offline SPA Router (29 Zero-Upload Tools)
+ * Keeps initial bundle < 12 KB for 100/100 Core Web Vitals; lazy-loads each tool on demand.
  */
-import { renderPhotoTool } from "./tool-photo.js";
-import { renderRedactTool } from "./tool-redact.js";
-import { renderPdfTool } from "./tool-pdf.js";
-import { renderBgRemoveTool } from "./tool-bgremove.js";
-import { renderConvertTool } from "./tool-convert.js";
-import { renderMediaTool } from "./tool-media.js";
-import { renderCarouselTool } from "./tool-carousel.js";
-import { renderQrTool } from "./tool-qr.js";
-import { renderAudioTool } from "./tool-audio.js";
-import { renderInvoiceTool } from "./tool-invoice.js";
-import { renderSellerTool } from "./tool-seller.js";
-import { renderRecorderTool } from "./tool-recorder.js";
-import { renderDataTool } from "./tool-data.js";
 
 export const TOOL_LIST = [
-  { id: "photo", group: "privacy", route: "/photo-resizer", name: "Photo & Exam Size", hint: "20KB / 50KB · Name & Date", icon: "🖼️", bg: "#DBEAFE", render: renderPhotoTool },
-  { id: "redact", group: "privacy", route: "/redact", name: "Hide Private Info", hint: "Black out ID · Strip GPS", icon: "🕶️", bg: "#FEE2E2", render: renderRedactTool },
-  { id: "pdf", group: "privacy", route: "/pdf-tools", name: "PDF Helper", hint: "Unlock · Merge · Sign", icon: "📄", bg: "#EDE9FE", render: renderPdfTool },
-  { id: "bgremove", group: "media", route: "/bg-remove", name: "Remove Background", hint: "Instant PNG cutout", icon: "✂️", bg: "#CFFAFE", render: renderBgRemoveTool },
-  { id: "convert", group: "media", route: "/convert", name: "Batch Converter", hint: "Unlimited JPG/PNG/WebP", icon: "🔄", bg: "#FEF3C7", render: renderConvertTool },
-  { id: "media", group: "media", route: "/media-helper", name: "Video & Audio", hint: "HD Frame · Extract · Trim", icon: "🎬", bg: "#FFEDD5", render: renderMediaTool },
-  { id: "carousel", group: "media", route: "/carousel", name: "Reels & Carousel", hint: "Safe Zone · Split Slides", icon: "📐", bg: "#FCE7F3", render: renderCarouselTool },
-  { id: "audio", group: "media", route: "/audio-dsp", name: "Voice & Tuner", hint: "Cut Silence · Mic Meter", icon: "🎙️", bg: "#E0F2FE", render: renderAudioTool },
-  { id: "recorder", group: "media", route: "/recorder", name: "Screen Recorder", hint: "Studio Pad · No Watermark", icon: "🎥", bg: "#E0E7FF", render: renderRecorderTool },
-  { id: "invoice", group: "biz", route: "/invoice", name: "GST & UPI Bill", hint: "PDF Invoice + WhatsApp", icon: "🧾", bg: "#DCFCE7", render: renderInvoiceTool },
-  { id: "seller", group: "biz", route: "/seller-calc", name: "Seller Profit", hint: "Amazon · Flipkart · Meesho", icon: "📊", bg: "#FEF9C3", render: renderSellerTool },
-  { id: "qr", group: "biz", route: "/qr", name: "Safe QR & UPI", hint: "Scan Safely · Permanent QR", icon: "📱", bg: "#D1FAE5", render: renderQrTool },
-  { id: "data", group: "biz", route: "/data-explorer", name: "CSV & JSON View", hint: "Filter Large Files Offline", icon: "🔎", bg: "#F1F5F9", render: renderDataTool },
+  // --- 🚨 Emergency & Browser-AI ---
+  { id: "medical", group: "emergency", route: "/medical-card", name: "Emergency SOS Card", hint: "Lock-Screen & Wallet ICE", icon: "🩺", bg: "#FEE2E2", load: () => import("./tool-medical.js").then((m) => m.renderMedicalCardTool) },
+  { id: "ocr", group: "emergency", route: "/ocr", name: "Prescription & ID OCR", hint: "Offline Image to Text AI", icon: "🔍", bg: "#DBEAFE", load: () => import("./tool-ocr.js").then((m) => m.renderOcrTool) },
+  { id: "transcribe", group: "emergency", route: "/transcribe", name: "Auto-Captions (Whisper)", hint: "12 Viral Styles · .SRT/.ASS", icon: "🎙️", bg: "#EDE9FE", load: () => import("./tool-transcribe.js").then((m) => m.renderTranscribeTool) },
+  { id: "docsearch", group: "emergency", route: "/doc-search", name: "PDF & Manual Q&A", hint: "Offline First-Aid RAG", icon: "📚", bg: "#CCFBF1", load: () => import("./tool-docsearch.js").then((m) => m.renderDocSearchTool) },
+
+  // --- 🎬 Creator Audio, Video & Green Screen Studio ---
+  { id: "audioclean", group: "creator", route: "/audio-clean", name: "Audio Noise Cleaner", hint: "Kill Fan Hum · Boost Voice", icon: "🧹", bg: "#E0F2FE", load: () => import("./tool-audioclean.js").then((m) => m.renderAudioCleanTool) },
+  { id: "chromakey", group: "creator", route: "/chroma-key", name: "Green Screen Keyer", hint: "Composite Any Backdrop", icon: "🟩", bg: "#DCFCE7", load: () => import("./tool-chromakey.js").then((m) => m.renderChromaKeyTool) },
+  { id: "audio", group: "creator", route: "/audio-dsp", name: "Silence Remover & Mic", hint: "Cut Dead Air · Pitch Tuner", icon: "✂️", bg: "#E0F2FE", load: () => import("./tool-audio.js").then((m) => m.renderAudioTool) },
+  { id: "carousel", group: "creator", route: "/carousel", name: "Reels & Carousel", hint: "Safe Zone · Split Slides", icon: "📐", bg: "#FCE7F3", load: () => import("./tool-carousel.js").then((m) => m.renderCarouselTool) },
+  { id: "media", group: "creator", route: "/media-helper", name: "Video & Audio Helper", hint: "HD Frame · Extract · Trim", icon: "🎬", bg: "#FFEDD5", load: () => import("./tool-media.js").then((m) => m.renderMediaTool) },
+  { id: "recorder", group: "creator", route: "/recorder", name: "Screen Recorder", hint: "Studio Pad · No Watermark", icon: "🎥", bg: "#E0E7FF", load: () => import("./tool-recorder.js").then((m) => m.renderRecorderTool) },
+  { id: "bgremove", group: "creator", route: "/bg-remove", name: "Remove Background", hint: "Transparent / Passport BG", icon: "🪄", bg: "#CFFAFE", load: () => import("./tool-bgremove.js").then((m) => m.renderBgRemoveTool) },
+  { id: "convert", group: "creator", route: "/convert", name: "Batch Converter", hint: "Unlimited JPG/PNG/WebP", icon: "🔄", bg: "#FEF3C7", load: () => import("./tool-convert.js").then((m) => m.renderConvertTool) },
+
+  // --- 🛡️ Docs & Privacy ---
+  { id: "photo", group: "privacy", route: "/photo-resizer", name: "Photo & Exam Size", hint: "20KB / 50KB · Name & Date", icon: "🖼️", bg: "#DBEAFE", load: () => import("./tool-photo.js").then((m) => m.renderPhotoTool) },
+  { id: "redact", group: "privacy", route: "/redact", name: "Hide Private Info", hint: "Black out ID · Strip GPS", icon: "🕶️", bg: "#FEE2E2", load: () => import("./tool-redact.js").then((m) => m.renderRedactTool) },
+  { id: "pdf", group: "privacy", route: "/pdf-tools", name: "PDF Helper", hint: "Unlock · Merge · Sign", icon: "📄", bg: "#EDE9FE", load: () => import("./tool-pdf.js").then((m) => m.renderPdfTool) },
+  { id: "password", group: "privacy", route: "/password-generator", name: "Password Generator", hint: "Local Crypto · Passphrase", icon: "🔑", bg: "#FEF9C3", load: () => import("./tool-password.js").then((m) => m.renderPasswordTool) },
+  { id: "notepad", group: "privacy", route: "/notepad", name: "Offline Notepad", hint: "Auto-Save · Zero Login", icon: "📝", bg: "#F1F5F9", load: () => import("./tool-notepad.js").then((m) => m.renderNotepadTool) },
+
+  // --- 🧮 Calculators & Dates ---
+  { id: "date", group: "calc", route: "/date-converter", name: "BS ↔ AD Converter", hint: "Nepali Date · Days Math", icon: "📅", bg: "#DBEAFE", load: () => import("./tool-date.js").then((m) => m.renderDateConverterTool) },
+  { id: "share", group: "calc", route: "/share-calculator", name: "NEPSE & NSE Calc", hint: "Broker · SEBON · CGT", icon: "📈", bg: "#DCFCE7", load: () => import("./tool-share.js").then((m) => m.renderShareCalcTool) },
+  { id: "emi", group: "calc", route: "/emi-calculator", name: "EMI & Loan Calc", hint: "Monthly EMI · Schedule", icon: "🏦", bg: "#E0E7FF", load: () => import("./tool-emi.js").then((m) => m.renderEmiTool) },
+  { id: "salary", group: "calc", route: "/salary-tax", name: "Salary Tax Calc", hint: "Nepal SSF/PF · India Slabs", icon: "🧾", bg: "#FEF3C7", load: () => import("./tool-salary.js").then((m) => m.renderSalaryTaxTool) },
+  { id: "gpa", group: "calc", route: "/gpa-calculator", name: "GPA / CGPA Calc", hint: "4.0 & 10.0 Univ Scales", icon: "🎓", bg: "#FCE7F3", load: () => import("./tool-gpa.js").then((m) => m.renderGpaTool) },
+  { id: "invoice", group: "calc", route: "/invoice", name: "GST & UPI Bill", hint: "PDF Invoice + WhatsApp", icon: "💵", bg: "#DCFCE7", load: () => import("./tool-invoice.js").then((m) => m.renderInvoiceTool) },
+  { id: "seller", group: "calc", route: "/seller-calc", name: "Seller Profit", hint: "Amazon · Flipkart · Meesho", icon: "📊", bg: "#FEF9C3", load: () => import("./tool-seller.js").then((m) => m.renderSellerTool) },
+
+  // --- ⚡ Everyday & Utility ---
+  { id: "countdown", group: "daily", route: "/countdown", name: "Exam & QR Countdown", hint: "Festivals · Noticeboard QR", icon: "⏳", bg: "#FFEDD5", load: () => import("./tool-countdown.js").then((m) => m.renderCountdownTool) },
+  { id: "timer", group: "daily", route: "/timer", name: "Timer & Stopwatch", hint: "Chime · Background Laps", icon: "⏱️", bg: "#E0F2FE", load: () => import("./tool-timer.js").then((m) => m.renderTimerTool) },
+  { id: "qr", group: "daily", route: "/qr", name: "Safe QR & UPI", hint: "Scan Safely · Permanent QR", icon: "📱", bg: "#D1FAE5", load: () => import("./tool-qr.js").then((m) => m.renderQrTool) },
+  { id: "data", group: "daily", route: "/data-explorer", name: "CSV & JSON View", hint: "Filter Large Files Offline", icon: "🔎", bg: "#F1F5F9", load: () => import("./tool-data.js").then((m) => m.renderDataTool) },
+  { id: "ttt", group: "daily", route: "/tic-tac-toe", name: "Infinite Tic-Tac-Toe", hint: "3 Pieces · Zero Draws", icon: "⭕", bg: "#FEE2E2", load: () => import("./tool-tictactoe.js").then((m) => m.renderTicTacToeTool) },
 ];
 
 const PRESET_ROUTES = {
@@ -37,6 +50,12 @@ const PRESET_ROUTES = {
   "/ibps-photo-resizer": { route: "/photo-resizer", preset: "ibps" },
   "/passport-photo-50kb": { route: "/photo-resizer", preset: "passport" },
   "/aadhaar-pdf-unlock": { route: "/pdf-tools", preset: "unlock" },
+  "/nepse-calculator": { route: "/share-calculator", preset: "nepse" },
+  "/festivals": { route: "/countdown", preset: "festivals" },
+  "/countdown-poster": { route: "/countdown", preset: "poster" },
+  "/exam-countdown": { route: "/countdown", preset: "exam" },
+  "/auto-captions": { route: "/transcribe", preset: "captions" },
+  "/noise-cleaner": { route: "/audio-clean", preset: "reels" },
 };
 
 const appMain = document.getElementById("appMain");
@@ -48,6 +67,8 @@ const offlineText = document.getElementById("offlineText");
 let activeCleanup = null;
 let activeToolId = "home";
 let homeGroup = "all";
+let homeQuery = "";
+let navToken = 0;
 
 export function trackEvent(name, params = {}) {
   try {
@@ -192,33 +213,59 @@ export function audioBufferToWavBlob(audioBuffer) {
 }
 
 function renderHome() {
-  const visible = homeGroup === "all" ? TOOL_LIST : TOOL_LIST.filter((t) => t.group === homeGroup);
+  const q = homeQuery.trim().toLowerCase();
+  const visible = TOOL_LIST.filter((t) => {
+    if (homeGroup !== "all" && t.group !== homeGroup) return false;
+    if (q) return `${t.name} ${t.hint} ${t.route} ${t.group}`.toLowerCase().includes(q);
+    return true;
+  });
+
   appMain.innerHTML = `
-    <div class="home-head">
-      <h1>Quick Offline Tools</h1>
-      <span class="privacy-chip">🔒 Files never leave your device</span>
+    <div class="home-hero">
+      <div class="home-head">
+        <h1>Quick Offline Tools</h1>
+        <span class="privacy-chip">🔒 Zero uploads · Works in Airplane Mode</span>
+      </div>
+      <div class="home-search">
+        <span class="home-search-ico" aria-hidden="true">🔍</span>
+        <input id="homeSearch" type="search" value="${homeQuery.replace(/"/g, "&quot;")}" placeholder="Search 29 tools: captions, medical SOS, EMI, PDF, photo 20KB, NEPSE..." aria-label="Search offline tools" autocomplete="off" />
+      </div>
+      <div class="chip-row" role="tablist" aria-label="Filter tools by category">
+        <button type="button" role="tab" aria-selected="${homeGroup === "all"}" class="chip ${homeGroup === "all" ? "active" : ""}" data-g="all">All (${TOOL_LIST.length})</button>
+        <button type="button" role="tab" aria-selected="${homeGroup === "emergency"}" class="chip ${homeGroup === "emergency" ? "active" : ""}" data-g="emergency">🚨 Emergency &amp; AI</button>
+        <button type="button" role="tab" aria-selected="${homeGroup === "creator"}" class="chip ${homeGroup === "creator" ? "active" : ""}" data-g="creator">🎬 Creator Studio</button>
+        <button type="button" role="tab" aria-selected="${homeGroup === "privacy"}" class="chip ${homeGroup === "privacy" ? "active" : ""}" data-g="privacy">🛡️ Docs &amp; Privacy</button>
+        <button type="button" role="tab" aria-selected="${homeGroup === "calc"}" class="chip ${homeGroup === "calc" ? "active" : ""}" data-g="calc">🧮 Calculators</button>
+        <button type="button" role="tab" aria-selected="${homeGroup === "daily"}" class="chip ${homeGroup === "daily" ? "active" : ""}" data-g="daily">⚡ Everyday</button>
+      </div>
     </div>
-    <div class="chip-row" role="tablist" aria-label="Filter tools by category" style="margin-bottom:14px;">
-      <button type="button" role="tab" aria-selected="${homeGroup === "all"}" class="chip ${homeGroup === "all" ? "active" : ""}" data-g="all">All (${TOOL_LIST.length})</button>
-      <button type="button" role="tab" aria-selected="${homeGroup === "privacy"}" class="chip ${homeGroup === "privacy" ? "active" : ""}" data-g="privacy">🛡️ Docs &amp; Privacy</button>
-      <button type="button" role="tab" aria-selected="${homeGroup === "media"}" class="chip ${homeGroup === "media" ? "active" : ""}" data-g="media">🎬 Photos &amp; Video</button>
-      <button type="button" role="tab" aria-selected="${homeGroup === "biz"}" class="chip ${homeGroup === "biz" ? "active" : ""}" data-g="biz">💼 Business &amp; Data</button>
-    </div>
-    <section class="tool-grid" aria-label="Available offline tools">
-      ${visible
-        .map(
-          (t) => `
-        <a class="tool-card" href="${t.route}" data-nav="${t.route}">
-          <span class="tool-ico" style="background:${t.bg}" aria-hidden="true">${t.icon}</span>
-          <div>
-            <div class="tool-name">${t.name}</div>
-            <div class="tool-hint">${t.hint}</div>
-          </div>
-        </a>`
-        )
-        .join("")}
+    <section class="tool-grid" id="homeGrid" aria-label="Available offline tools">
+      ${visible.length
+        ? visible
+            .map(
+              (t) => `
+          <a class="tool-card" href="${t.route}" data-nav="${t.route}">
+            <span class="tool-ico" style="background:${t.bg}" aria-hidden="true">${t.icon}</span>
+            <div class="tool-card-body">
+              <div class="tool-name">${t.name}</div>
+              <div class="tool-hint">${t.hint}</div>
+            </div>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>`
+            )
+            .join("")
+        : `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">No tools matched "${homeQuery.replace(/[<>&"]/g, "")}"</div>`}
     </section>
   `;
+
+  const hs = appMain.querySelector("#homeSearch");
+  hs.addEventListener("input", () => {
+    homeQuery = hs.value;
+    const pos = hs.selectionStart;
+    renderHome();
+    const again = appMain.querySelector("#homeSearch");
+    if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch {} }
+  });
   appMain.querySelectorAll("[data-g]").forEach((b) =>
     b.addEventListener("click", () => {
       homeGroup = b.dataset.g;
@@ -234,7 +281,8 @@ function renderHome() {
   });
 }
 
-export function navigate(rawPath, push = true) {
+export async function navigate(rawPath, push = true) {
+  const token = ++navToken;
   const clean = (rawPath || "/").replace(/\/+$/, "") || "/";
   if (push && location.pathname !== clean) {
     history.pushState({}, "", clean);
@@ -252,13 +300,12 @@ export function navigate(rawPath, push = true) {
   activeToolId = tool ? tool.id : "home";
   backHomeBtn.classList.toggle("show", Boolean(tool));
 
-  // Clear stale live-region toast and update document.title on every route change
   clearTimeout(showToast._t);
   toastEl.classList.remove("show");
   toastEl.textContent = "";
   document.title = tool
     ? `${tool.name} — soupup tools (Free & Offline)`
-    : "soupup tools — Free Offline Phone & Privacy Tools (Zero Upload)";
+    : "soupup tools — 29 Free Offline Phone, Emergency & Creator AI Tools";
 
   trackEvent("page_view", {
     page_path: clean,
@@ -275,8 +322,20 @@ export function navigate(rawPath, push = true) {
   });
 
   appMain.innerHTML = "";
-  if (!tool) renderHome();
-  else activeCleanup = tool.render(appMain, { preset }) || null;
+  if (!tool) {
+    renderHome();
+  } else {
+    appMain.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);font-weight:700;">Loading ${tool.name}...</div>`;
+    try {
+      const renderFn = await tool.load();
+      if (token !== navToken) return;
+      appMain.innerHTML = "";
+      activeCleanup = renderFn(appMain, { preset }) || null;
+    } catch {
+      if (token !== navToken) return;
+      appMain.innerHTML = `<div class="panel"><span class="badge bad">Could not load tool offline yet — reconnect once to cache</span></div>`;
+    }
+  }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
@@ -284,6 +343,14 @@ backHomeBtn.addEventListener("click", () => navigate("/"));
 brandLink.addEventListener("click", (e) => { e.preventDefault(); navigate("/"); });
 document.querySelectorAll(".bottom-nav .nav-item").forEach((el) => {
   el.addEventListener("click", (e) => { e.preventDefault(); navigate(el.getAttribute("data-route")); });
+});
+// Make SSR related-tool links navigate smoothly via SPA
+document.addEventListener("click", (e) => {
+  const a = e.target.closest?.("a[data-spa]");
+  if (a) {
+    e.preventDefault();
+    navigate(a.getAttribute("href"));
+  }
 });
 window.addEventListener("popstate", () => navigate(location.pathname, false));
 
