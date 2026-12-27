@@ -15,26 +15,32 @@ export function renderSellerTool(root) {
       </div>
     </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">1</span> Pick marketplace</div>
-      <div class="chip-row" id="slPlats" role="group" aria-label="Marketplace presets" style="margin-bottom:14px;">
-        ${Object.entries(PRESETS)
-          .map(([k, p]) => `<button type="button" class="chip ${k === plat ? "active" : ""}" aria-pressed="${k === plat}" data-p="${k}">${p.label}</button>`)
-          .join("")}
+    <div class="tool-split">
+      <div class="tool-col">
+        <div class="panel">
+          <div class="step-label"><span class="step-num">1</span> Pick marketplace</div>
+          <div class="chip-row" id="slPlats" role="group" aria-label="Marketplace presets" style="margin-bottom:14px;">
+            ${Object.entries(PRESETS)
+              .map(([k, p]) => `<button type="button" class="chip ${k === plat ? "active" : ""}" aria-pressed="${k === plat}" data-p="${k}">${p.label}</button>`)
+              .join("")}
+          </div>
+
+          <div class="field-grid">
+            <div class="field"><label for="slSell">Selling Price (₹)</label><input id="slSell" type="number" value="599" /></div>
+            <div class="field"><label for="slCost">Product + Pack Cost (₹)</label><input id="slCost" type="number" value="220" /></div>
+            <div class="field"><label for="slRef">Commission (%)</label><input id="slRef" type="number" step="0.5" value="11" /></div>
+            <div class="field"><label for="slClose">Fixed / Closing Fee (₹)</label><input id="slClose" type="number" value="25" /></div>
+            <div class="field"><label for="slShip">Shipping Fee (₹)</label><input id="slShip" type="number" value="65" /></div>
+            <div class="field"><label for="slGst">Product GST (%)</label><input id="slGst" type="number" value="18" /></div>
+            <div class="field"><label for="slRet">Return / RTO Rate (%)</label><input id="slRet" type="number" value="12" /></div>
+          </div>
+        </div>
       </div>
 
-      <div class="field-grid">
-        <div class="field"><label for="slSell">Selling Price (₹)</label><input id="slSell" type="number" value="599" /></div>
-        <div class="field"><label for="slCost">Product + Pack Cost (₹)</label><input id="slCost" type="number" value="220" /></div>
-        <div class="field"><label for="slRef">Commission (%)</label><input id="slRef" type="number" step="0.5" value="11" /></div>
-        <div class="field"><label for="slClose">Fixed / Closing Fee (₹)</label><input id="slClose" type="number" value="25" /></div>
-        <div class="field"><label for="slShip">Shipping Fee (₹)</label><input id="slShip" type="number" value="65" /></div>
-        <div class="field"><label for="slGst">Product GST (%)</label><input id="slGst" type="number" value="18" /></div>
-        <div class="field"><label for="slRet">Return / RTO Rate (%)</label><input id="slRet" type="number" value="12" /></div>
+      <div class="tool-col tool-sticky">
+        <div class="panel" id="slResult"></div>
       </div>
     </div>
-
-    <div class="panel" id="slResult"></div>
   `;
 
   const sellEl = root.querySelector("#slSell");

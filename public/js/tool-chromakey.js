@@ -19,44 +19,54 @@ export function renderChromaKeyTool(root) {
       </div>
     </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">1</span> Pick your green screen video or image</div>
-      <div class="dropzone" id="ckFgDrop">
-        <input type="file" accept="video/*,image/*" aria-label="Choose green screen video or image" />
-        <div class="drop-ico" aria-hidden="true">🟩</div>
-        <div class="drop-title">Tap to pick green screen MP4 or image</div>
-        <div class="drop-sub">Auto-detects green key color · Spill suppression · 100% offline in browser</div>
-      </div>
-    </div>
+    <div class="tool-split">
+      <div class="tool-col">
+        <div class="panel">
+          <div class="step-label"><span class="step-num">1</span> Pick your green screen video or image</div>
+          <div class="dropzone" id="ckFgDrop">
+            <input type="file" accept="video/*,image/*" aria-label="Choose green screen video or image" />
+            <div class="drop-ico" aria-hidden="true">🟩</div>
+            <div class="drop-title">Tap to pick green screen MP4 or image</div>
+            <div class="drop-sub">Auto-detects green key color · Spill suppression · 100% offline in browser</div>
+          </div>
+        </div>
 
-    <div class="panel hidden" id="ckWork">
-      <div class="step-label"><span class="step-num">2</span> Pick background &amp; fine-tune chroma key</div>
-      <div class="chip-row" id="ckBgRow" role="group" aria-label="Background backdrop" style="margin-bottom:10px;">
-        <button type="button" class="chip active" aria-pressed="true" data-bg="transparent">Transparent Checker</button>
-        <button type="button" class="chip" aria-pressed="false" data-bg="#0F172A">Studio Dark</button>
-        <button type="button" class="chip" aria-pressed="false" data-bg="#FFFFFF">Pure White</button>
-        <button type="button" class="chip" aria-pressed="false" data-bg="image">🖼️ Upload Background Photo</button>
-      </div>
-      <input id="ckBgFile" type="file" accept="image/*" class="hidden" aria-label="Choose background image" />
+        <div class="panel hidden" id="ckCtrl">
+          <div class="step-label"><span class="step-num">2</span> Pick background &amp; fine-tune chroma key</div>
+          <div class="chip-row" id="ckBgRow" role="group" aria-label="Background backdrop" style="margin-bottom:10px;">
+            <button type="button" class="chip active" aria-pressed="true" data-bg="transparent">Transparent</button>
+            <button type="button" class="chip" aria-pressed="false" data-bg="#0F172A">Studio Dark</button>
+            <button type="button" class="chip" aria-pressed="false" data-bg="#FFFFFF">Pure White</button>
+            <button type="button" class="chip" aria-pressed="false" data-bg="image">🖼️ Custom BG</button>
+          </div>
+          <input id="ckBgFile" type="file" accept="image/*" class="hidden" aria-label="Choose background image" />
 
-      <div class="field-grid" style="margin-bottom:10px;">
-        <div class="field"><label for="ckTol">Key Strength (<span id="ckTolLbl">58</span>)</label><input id="ckTol" type="range" min="15" max="135" value="58" /></div>
-        <div class="field"><label for="ckSpill">Green Spill Cleanup (<span id="ckSpillLbl">75%</span>)</label><input id="ckSpill" type="range" min="0" max="100" value="75" /></div>
-        <div class="field"><label for="ckScale">Overlay Scale (<span id="ckScaleLbl">100%</span>)</label><input id="ckScale" type="range" min="30" max="140" value="100" /></div>
-      </div>
-
-      <div class="canvas-stage" style="background:repeating-conic-gradient(#CBD5E1 0% 25%, #FFFFFF 0% 50%) 50% / 16px 16px;padding:8px;margin-bottom:12px;">
-        <canvas id="ckCanvas" style="border-radius:8px;max-height:380px;"></canvas>
+          <div class="field-grid" style="margin-bottom:10px;">
+            <div class="field"><label for="ckTol">Key Strength (<span id="ckTolLbl">58</span>)</label><input id="ckTol" type="range" min="15" max="135" value="58" /></div>
+            <div class="field"><label for="ckSpill">Green Spill Cleanup (<span id="ckSpillLbl">75%</span>)</label><input id="ckSpill" type="range" min="0" max="100" value="75" /></div>
+            <div class="field"><label for="ckScale">Overlay Scale (<span id="ckScaleLbl">100%</span>)</label><input id="ckScale" type="range" min="30" max="140" value="100" /></div>
+          </div>
+        </div>
       </div>
 
-      <div class="btn-row">
-        <button type="button" class="btn btn-primary hidden" id="ckPlayBtn">▶ Play / Pause</button>
-        <button type="button" class="btn btn-save" id="ckPngBtn">↓ Save Frame (PNG)</button>
-        <button type="button" class="btn btn-primary hidden" id="ckRecBtn">🔴 Record &amp; Save Video (WebM)</button>
+      <div class="tool-col tool-sticky">
+        <div class="panel hidden" id="ckWork">
+          <div class="step-label"><span class="step-num">3</span> Live Composite Preview &amp; Export</div>
+          <div class="canvas-stage" style="background:repeating-conic-gradient(#CBD5E1 0% 25%, #FFFFFF 0% 50%) 50% / 16px 16px;padding:8px;margin-bottom:12px;">
+            <canvas id="ckCanvas" style="border-radius:8px;max-height:420px;"></canvas>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary hidden" id="ckPlayBtn">▶ Play / Pause</button>
+            <button type="button" class="btn btn-save" id="ckPngBtn">↓ Save Frame (PNG)</button>
+            <button type="button" class="btn btn-primary hidden" id="ckRecBtn">🔴 Record Video (WebM)</button>
+          </div>
+        </div>
       </div>
     </div>
   `;
 
+  const ctrlPanel = root.querySelector("#ckCtrl");
   const work = root.querySelector("#ckWork");
   const canvas = root.querySelector("#ckCanvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -164,6 +174,7 @@ export function renderChromaKeyTool(root) {
       await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = rej; });
       fgEl = v;
       autoDetectGreen();
+      ctrlPanel.classList.remove("hidden");
       work.classList.remove("hidden");
       playBtn.classList.remove("hidden");
       recBtn.classList.remove("hidden");
@@ -173,6 +184,7 @@ export function renderChromaKeyTool(root) {
       fgType = "image";
       fgEl = await loadImageFile(f);
       autoDetectGreen();
+      ctrlPanel.classList.remove("hidden");
       work.classList.remove("hidden");
       playBtn.classList.add("hidden");
       recBtn.classList.add("hidden");

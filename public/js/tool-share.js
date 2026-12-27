@@ -14,23 +14,29 @@ export function renderShareCalcTool(root) {
       <button type="button" role="tab" aria-selected="false" class="tab-btn" data-m="nse">🇮🇳 NSE / BSE (India)</button>
     </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">1</span> Trade details</div>
-      <div class="field-grid">
-        <div class="field"><label for="shQty">Quantity (Shares)</label><input id="shQty" type="number" min="1" value="100" /></div>
-        <div class="field"><label for="shBuy">Buy Price</label><input id="shBuy" type="number" min="0.1" step="0.5" value="420" /></div>
-        <div class="field"><label for="shSell">Sell Price</label><input id="shSell" type="number" min="0.1" step="0.5" value="510" /></div>
-        <div class="field">
-          <label for="shHold">Holding Period (CGT)</label>
-          <select id="shHold">
-            <option value="short" selected>Short Term (&lt; 1 Year)</option>
-            <option value="long">Long Term (&ge; 1 Year)</option>
-          </select>
+    <div class="tool-split">
+      <div class="tool-col">
+        <div class="panel">
+          <div class="step-label"><span class="step-num">1</span> Trade details</div>
+          <div class="field-grid">
+            <div class="field"><label for="shQty">Quantity (Shares)</label><input id="shQty" type="number" min="1" value="100" /></div>
+            <div class="field"><label for="shBuy">Buy Price</label><input id="shBuy" type="number" min="0.1" step="0.5" value="420" /></div>
+            <div class="field"><label for="shSell">Sell Price</label><input id="shSell" type="number" min="0.1" step="0.5" value="510" /></div>
+            <div class="field">
+              <label for="shHold">Holding Period (CGT)</label>
+              <select id="shHold">
+                <option value="short" selected>Short Term (&lt; 1 Year)</option>
+                <option value="long">Long Term (&ge; 1 Year)</option>
+              </select>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="panel" id="shRes"></div>
+      <div class="tool-col tool-sticky">
+        <div class="panel" id="shRes"></div>
+      </div>
+    </div>
   `;
 
   const qtyEl = root.querySelector("#shQty");

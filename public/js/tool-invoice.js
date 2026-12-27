@@ -17,39 +17,45 @@ export function renderInvoiceTool(root) {
       </div>
     </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">1</span> Your Shop / Freelance Info (saved on phone)</div>
-      <div class="field-grid">
-        <div class="field"><label for="invBiz">Business / Your Name</label><input id="invBiz" type="text" placeholder="e.g. Sharma Bakers" value="${(saved.biz || "").replace(/"/g, "&quot;")}" /></div>
-        <div class="field"><label for="invUpi">UPI ID (adds QR on bill)</label><input id="invUpi" type="text" placeholder="shop@oksbi (optional)" value="${(saved.upi || "").replace(/"/g, "&quot;")}" /></div>
-        <div class="field"><label for="invGstin">GSTIN (optional)</label><input id="invGstin" type="text" placeholder="27AAA..." value="${(saved.gstin || "").replace(/"/g, "&quot;")}" /></div>
-        <div class="field"><label for="invCust">Customer Name</label><input id="invCust" type="text" placeholder="Customer name" /></div>
-      </div>
-    </div>
+    <div class="tool-split">
+      <div class="tool-col">
+        <div class="panel">
+          <div class="step-label"><span class="step-num">1</span> Your Shop / Freelance Info (saved on phone)</div>
+          <div class="field-grid">
+            <div class="field"><label for="invBiz">Business / Your Name</label><input id="invBiz" type="text" placeholder="e.g. Sharma Bakers" value="${(saved.biz || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field"><label for="invUpi">UPI ID (adds QR on bill)</label><input id="invUpi" type="text" placeholder="shop@oksbi (optional)" value="${(saved.upi || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field"><label for="invGstin">GSTIN (optional)</label><input id="invGstin" type="text" placeholder="27AAA..." value="${(saved.gstin || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field"><label for="invCust">Customer Name</label><input id="invCust" type="text" placeholder="Customer name" /></div>
+          </div>
+        </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">2</span> Items &amp; Tax</div>
-      <div id="invItems" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;"></div>
-      <div class="btn-row">
-        <button type="button" class="chip" id="invAddBtn">+ Add Item</button>
-        <div class="field" style="min-width:140px;flex:0 0 auto;">
-          <select id="invGst" aria-label="GST rate">
-            <option value="0">No GST (0%)</option>
-            <option value="5">GST 5%</option>
-            <option value="12">GST 12%</option>
-            <option value="18" selected>GST 18%</option>
-            <option value="28">GST 28%</option>
-          </select>
+        <div class="panel">
+          <div class="step-label"><span class="step-num">2</span> Items &amp; Tax</div>
+          <div id="invItems" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;"></div>
+          <div class="btn-row">
+            <button type="button" class="chip" id="invAddBtn">+ Add Item</button>
+            <div class="field" style="min-width:140px;flex:0 0 auto;">
+              <select id="invGst" aria-label="GST rate">
+                <option value="0">No GST (0%)</option>
+                <option value="5">GST 5%</option>
+                <option value="12">GST 12%</option>
+                <option value="18" selected>GST 18%</option>
+                <option value="28">GST 28%</option>
+              </select>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">3</span> Live Invoice Preview</div>
-      <div id="invPaper" style="background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;"></div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-save" id="invPdfBtn">↓ Download PDF Invoice</button>
-        <button type="button" class="btn btn-primary" id="invWaBtn">📋 Copy WhatsApp Bill</button>
+      <div class="tool-col tool-sticky">
+        <div class="panel">
+          <div class="step-label"><span class="step-num">3</span> Live Invoice Preview</div>
+          <div id="invPaper" style="background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-save" id="invPdfBtn">↓ Download PDF Invoice</button>
+            <button type="button" class="btn btn-primary" id="invWaBtn">📋 Copy WhatsApp Bill</button>
+          </div>
+        </div>
       </div>
     </div>
   `;

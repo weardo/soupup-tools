@@ -13,33 +13,38 @@ export function renderEmiTool(root) {
       </div>
     </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">1</span> Enter loan details</div>
-      <div class="chip-row" id="emiCur" role="group" aria-label="Currency" style="margin-bottom:12px;">
-        <button type="button" class="chip active" aria-pressed="true" data-c="₹">₹ INR</button>
-        <button type="button" class="chip" aria-pressed="false" data-c="रू ">रू NPR</button>
-        <button type="button" class="chip" aria-pressed="false" data-c="$">$ USD</button>
+    <div class="tool-split">
+      <div class="tool-col">
+        <div class="panel">
+          <div class="step-label"><span class="step-num">1</span> Enter loan details</div>
+          <div class="chip-row" id="emiCur" role="group" aria-label="Currency" style="margin-bottom:12px;">
+            <button type="button" class="chip active" aria-pressed="true" data-c="₹">₹ INR</button>
+            <button type="button" class="chip" aria-pressed="false" data-c="रू ">रू NPR</button>
+            <button type="button" class="chip" aria-pressed="false" data-c="$">$ USD</button>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label for="emiAmt">Loan Amount</label><input id="emiAmt" type="number" min="1000" step="10000" value="2500000" /></div>
+            <div class="field"><label for="emiRate">Interest Rate (% / yr)</label><input id="emiRate" type="number" min="0.1" max="50" step="0.1" value="8.75" /></div>
+            <div class="field"><label for="emiYrs">Tenure (Years)</label><input id="emiYrs" type="number" min="0.5" max="40" step="0.5" value="15" /></div>
+            <div class="field"><label for="emiExtra">Extra Monthly Pay (optional)</label><input id="emiExtra" type="number" min="0" step="1000" value="0" /></div>
+          </div>
+        </div>
+        <div class="panel" id="emiSummary"></div>
       </div>
-      <div class="field-grid">
-        <div class="field"><label for="emiAmt">Loan Amount</label><input id="emiAmt" type="number" min="1000" step="10000" value="2500000" /></div>
-        <div class="field"><label for="emiRate">Interest Rate (% / yr)</label><input id="emiRate" type="number" min="0.1" max="50" step="0.1" value="8.75" /></div>
-        <div class="field"><label for="emiYrs">Tenure (Years)</label><input id="emiYrs" type="number" min="0.5" max="40" step="0.5" value="15" /></div>
-        <div class="field"><label for="emiExtra">Extra Monthly Pay (optional)</label><input id="emiExtra" type="number" min="0" step="1000" value="0" /></div>
-      </div>
-    </div>
 
-    <div class="panel" id="emiSummary"></div>
-
-    <div class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <div class="step-label" style="margin:0;"><span class="step-num">2</span> Amortisation Schedule</div>
-        <div class="chip-row">
-          <button type="button" class="chip active" aria-pressed="true" data-v="yearly">Yearly</button>
-          <button type="button" class="chip" aria-pressed="false" data-v="monthly">Monthly</button>
-          <button type="button" class="chip" id="emiCsvBtn">↓ CSV</button>
+      <div class="tool-col tool-sticky">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <div class="step-label" style="margin:0;"><span class="step-num">2</span> Amortisation Schedule</div>
+            <div class="chip-row">
+              <button type="button" class="chip active" aria-pressed="true" data-v="yearly">Yearly</button>
+              <button type="button" class="chip" aria-pressed="false" data-v="monthly">Monthly</button>
+              <button type="button" class="chip" id="emiCsvBtn">↓ CSV</button>
+            </div>
+          </div>
+          <div id="emiTableWrap" style="overflow-x:auto;max-height:460px;border:1px solid var(--soft);border-radius:12px;"></div>
         </div>
       </div>
-      <div id="emiTableWrap" style="overflow-x:auto;max-height:360px;border:1px solid var(--soft);border-radius:12px;"></div>
     </div>
   `;
 

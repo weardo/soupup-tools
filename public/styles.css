@@ -89,7 +89,30 @@ button, a, input, select, textarea {
 
 /* Main Container */
 .wrap {
-  max-width: 980px; margin: 0 auto; padding: 20px 16px 20px;
+  max-width: 1140px; margin: 0 auto; padding: 20px 16px 20px;
+}
+
+/* Responsive 2-Column Desktop Workspace (1-Column on Mobile < 860px) */
+.tool-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.tool-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 860px) {
+  .tool-split {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: 18px;
+  }
+  .tool-sticky {
+    position: sticky;
+    top: 74px;
+  }
 }
 
 /* Home Hero — Calenote-inspired Editorial Clarity */

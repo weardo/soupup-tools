@@ -17,39 +17,45 @@ export function renderMedicalCardTool(root) {
       </div>
     </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">1</span> Enter critical emergency details (saved only on this device)</div>
-      <div class="field-grid">
-        <div class="field"><label for="mcName">Full Name</label><input id="mcName" type="text" placeholder="e.g. Aarav Sharma" value="${(saved.name || "").replace(/"/g, "&quot;")}" /></div>
-        <div class="field">
-          <label for="mcBlood">Blood Group</label>
-          <select id="mcBlood">
-            ${BLOOD_GROUPS.map((b) => `<option value="${b}" ${(saved.blood || "O+") === b ? "selected" : ""}>${b}</option>`).join("")}
-          </select>
+    <div class="tool-split">
+      <div class="tool-col">
+        <div class="panel">
+          <div class="step-label"><span class="step-num">1</span> Enter critical emergency details (saved only on this device)</div>
+          <div class="field-grid">
+            <div class="field"><label for="mcName">Full Name</label><input id="mcName" type="text" placeholder="e.g. Aarav Sharma" value="${(saved.name || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field">
+              <label for="mcBlood">Blood Group</label>
+              <select id="mcBlood">
+                ${BLOOD_GROUPS.map((b) => `<option value="${b}" ${(saved.blood || "O+") === b ? "selected" : ""}>${b}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field"><label for="mcDob">Age / DOB</label><input id="mcDob" type="text" placeholder="e.g. 28 yrs (14 Aug 1998)" value="${(saved.dob || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field"><label for="mcIce1">Emergency Contact 1 (ICE)</label><input id="mcIce1" type="text" placeholder="Mom · +91 98765 43210" value="${(saved.ice1 || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field"><label for="mcIce2">Emergency Contact 2</label><input id="mcIce2" type="text" placeholder="Spouse · +91 98111 22233" value="${(saved.ice2 || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field"><label for="mcAllergy">Allergies (Drug / Food)</label><input id="mcAllergy" type="text" placeholder="e.g. Penicillin, Peanuts (or None)" value="${(saved.allergy || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field"><label for="mcCond">Medical Conditions</label><input id="mcCond" type="text" placeholder="e.g. Asthma, Type 1 Diabetes" value="${(saved.cond || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field"><label for="mcMeds">Daily Medications</label><input id="mcMeds" type="text" placeholder="e.g. Salbutamol inhaler" value="${(saved.meds || "").replace(/"/g, "&quot;")}" /></div>
+            <div class="field"><label for="mcExtra">Insurance / ABHA / Organ Donor</label><input id="mcExtra" type="text" placeholder="e.g. Organ Donor: Yes" value="${(saved.extra || "").replace(/"/g, "&quot;")}" /></div>
+          </div>
         </div>
-        <div class="field"><label for="mcDob">Age / DOB</label><input id="mcDob" type="text" placeholder="e.g. 28 yrs (14 Aug 1998)" value="${(saved.dob || "").replace(/"/g, "&quot;")}" /></div>
-        <div class="field"><label for="mcIce1">Emergency Contact 1 (ICE)</label><input id="mcIce1" type="text" placeholder="Mom · +91 98765 43210" value="${(saved.ice1 || "").replace(/"/g, "&quot;")}" /></div>
-        <div class="field"><label for="mcIce2">Emergency Contact 2</label><input id="mcIce2" type="text" placeholder="Spouse · +91 98111 22233" value="${(saved.ice2 || "").replace(/"/g, "&quot;")}" /></div>
-        <div class="field"><label for="mcAllergy">Allergies (Drug / Food)</label><input id="mcAllergy" type="text" placeholder="e.g. Penicillin, Peanuts (or None)" value="${(saved.allergy || "").replace(/"/g, "&quot;")}" /></div>
-        <div class="field"><label for="mcCond">Medical Conditions</label><input id="mcCond" type="text" placeholder="e.g. Asthma, Type 1 Diabetes" value="${(saved.cond || "").replace(/"/g, "&quot;")}" /></div>
-        <div class="field"><label for="mcMeds">Daily Medications</label><input id="mcMeds" type="text" placeholder="e.g. Salbutamol inhaler" value="${(saved.meds || "").replace(/"/g, "&quot;")}" /></div>
-        <div class="field"><label for="mcExtra">Insurance / ABHA / Organ Donor</label><input id="mcExtra" type="text" placeholder="e.g. Organ Donor: Yes" value="${(saved.extra || "").replace(/"/g, "&quot;")}" /></div>
       </div>
-    </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">2</span> Live Preview &amp; Save</div>
-      <div class="tab-row" role="tablist" aria-label="Emergency card format" style="margin-bottom:12px;">
-        <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-mode="lockscreen">📱 Phone Lock Screen</button>
-        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-mode="wallet">🪪 Printable Wallet Card</button>
-      </div>
-      <div class="canvas-stage" style="background:#0F172A;padding:12px;margin-bottom:12px;">
-        <canvas id="mcCanvas" style="border-radius:12px;max-height:440px;"></canvas>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-save" id="mcPngBtn">↓ Save HD PNG</button>
-        <button type="button" class="btn btn-primary" id="mcPdfBtn">↓ Printable Wallet PDF</button>
-        <button type="button" class="btn" id="mcClearBtn">Clear</button>
+      <div class="tool-col tool-sticky">
+        <div class="panel">
+          <div class="step-label"><span class="step-num">2</span> Live Preview &amp; Save</div>
+          <div class="tab-row" role="tablist" aria-label="Emergency card format" style="margin-bottom:12px;">
+            <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-mode="lockscreen">📱 Lock Screen</button>
+            <button type="button" role="tab" aria-selected="false" class="tab-btn" data-mode="wallet">🪪 Wallet Card</button>
+          </div>
+          <div class="canvas-stage" style="background:#0F172A;padding:12px;margin-bottom:12px;">
+            <canvas id="mcCanvas" style="border-radius:12px;max-height:440px;"></canvas>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-save" id="mcPngBtn">↓ Save HD PNG</button>
+            <button type="button" class="btn btn-primary" id="mcPdfBtn">↓ Wallet PDF</button>
+            <button type="button" class="btn" id="mcClearBtn">Clear</button>
+          </div>
+        </div>
       </div>
     </div>
   `;

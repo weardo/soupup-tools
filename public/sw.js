@@ -1,10 +1,11 @@
-const CACHE_NAME = "soupup-tools-v6";
+const CACHE_NAME = "soupup-tools-v7";
 const PRECACHE = [
   "/",
   "/styles.css",
   "/icon.svg",
   "/manifest.webmanifest",
   "/js/app.js",
+  "/js/ai-models.js",
   "/js/tool-medical.js",
   "/js/tool-ocr.js",
   "/js/tool-transcribe.js",

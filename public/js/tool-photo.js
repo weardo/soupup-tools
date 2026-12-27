@@ -33,94 +33,99 @@ export function renderPhotoTool(root, { preset } = {}) {
       </div>
     </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">1</span> Pick your photo, signature, or thumb scan</div>
-      <div class="dropzone" id="phDrop">
-        <input type="file" accept="image/*" aria-label="Choose a photo or signature image" />
-        <div class="drop-ico" aria-hidden="true">📷</div>
-        <div class="drop-title">Tap to choose photo</div>
-        <div class="drop-sub">JPG, PNG, WebP · Never uploaded</div>
-      </div>
-    </div>
-
-    <div class="panel hidden" id="phWork">
-      <div class="step-label"><span class="step-num">2</span> Tap a preset</div>
-      <div class="preset-grid" id="phPresets" role="group" aria-label="Size presets">
-        ${Object.entries(PRESETS)
-          .map(
-            ([k, p]) =>
-              `<button type="button" class="chip ${k === currentPreset ? "active" : ""}" aria-pressed="${k === currentPreset}" data-p="${k}">${p.label}</button>`
-          )
-          .join("")}
-      </div>
-
-      <details class="fine-tune" id="phFineTune" ${currentPreset === "custom" ? "open" : ""}>
-        <summary>Fine-tune KB, pixels &amp; crop fit</summary>
-        <div class="field-grid" style="margin-top:10px;">
-          <div class="field">
-            <label for="phKb">Max Size (KB)</label>
-            <input id="phKb" type="number" min="5" max="5000" value="${PRESETS[currentPreset].kb}" />
-          </div>
-          <div class="field">
-            <label for="phW">Width (px)</label>
-            <input id="phW" type="number" min="50" max="4000" value="${PRESETS[currentPreset].w}" />
-          </div>
-          <div class="field">
-            <label for="phH">Height (px)</label>
-            <input id="phH" type="number" min="50" max="4000" value="${PRESETS[currentPreset].h}" />
-          </div>
-          <div class="field">
-            <label for="phFit">Crop Fit</label>
-            <select id="phFit">
-              <option value="cover">Fill frame (no borders)</option>
-              <option value="contain">Fit inside (white bg)</option>
-            </select>
+    <div class="tool-split">
+      <div class="tool-col">
+        <div class="panel">
+          <div class="step-label"><span class="step-num">1</span> Pick your photo, signature, or thumb scan</div>
+          <div class="dropzone" id="phDrop">
+            <input type="file" accept="image/*" aria-label="Choose a photo or signature image" />
+            <div class="drop-ico" aria-hidden="true">📷</div>
+            <div class="drop-title">Tap to choose photo</div>
+            <div class="drop-sub">JPG, PNG, WebP · Never uploaded</div>
           </div>
         </div>
-      </details>
 
-      <div style="margin-top:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-        <label style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px;">
-          <input id="phSignClean" type="checkbox" style="width:20px;height:20px;" ${PRESETS[currentPreset].signMode ? "checked" : ""} />
-          Clean white bg (signatures/thumb)
-        </label>
-        <label style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px;">
-          <input id="phStampOn" type="checkbox" style="width:20px;height:20px;" ${PRESETS[currentPreset].stamp ? "checked" : ""} />
-          Add Name &amp; Date bar (SSC/UPSC)
-        </label>
+        <div class="panel hidden" id="phWork">
+          <div class="step-label"><span class="step-num">2</span> Tap a preset</div>
+          <div class="preset-grid" id="phPresets" role="group" aria-label="Size presets">
+            ${Object.entries(PRESETS)
+              .map(
+                ([k, p]) =>
+                  `<button type="button" class="chip ${k === currentPreset ? "active" : ""}" aria-pressed="${k === currentPreset}" data-p="${k}">${p.label}</button>`
+              )
+              .join("")}
+          </div>
+
+          <details class="fine-tune" id="phFineTune" ${currentPreset === "custom" ? "open" : ""}>
+            <summary>Fine-tune KB, pixels &amp; crop fit</summary>
+            <div class="field-grid" style="margin-top:10px;">
+              <div class="field">
+                <label for="phKb">Max Size (KB)</label>
+                <input id="phKb" type="number" min="5" max="5000" value="${PRESETS[currentPreset].kb}" />
+              </div>
+              <div class="field">
+                <label for="phW">Width (px)</label>
+                <input id="phW" type="number" min="50" max="4000" value="${PRESETS[currentPreset].w}" />
+              </div>
+              <div class="field">
+                <label for="phH">Height (px)</label>
+                <input id="phH" type="number" min="50" max="4000" value="${PRESETS[currentPreset].h}" />
+              </div>
+              <div class="field">
+                <label for="phFit">Crop Fit</label>
+                <select id="phFit">
+                  <option value="cover">Fill frame (no borders)</option>
+                  <option value="contain">Fit inside (white bg)</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <div style="margin-top:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px;">
+              <input id="phSignClean" type="checkbox" style="width:20px;height:20px;" ${PRESETS[currentPreset].signMode ? "checked" : ""} />
+              Clean white bg (signatures/thumb)
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px;">
+              <input id="phStampOn" type="checkbox" style="width:20px;height:20px;" ${PRESETS[currentPreset].stamp ? "checked" : ""} />
+              Add Name &amp; Date bar (SSC/UPSC)
+            </label>
+          </div>
+
+          <div class="field-grid ${PRESETS[currentPreset].stamp ? "" : "hidden"}" id="phStampFields" style="margin-top:8px;">
+            <div class="field">
+              <label for="phStampName">Candidate Name</label>
+              <input id="phStampName" type="text" placeholder="e.g. RAHUL SHARMA" />
+            </div>
+            <div class="field">
+              <label for="phStampDate">Photo Date</label>
+              <input id="phStampDate" type="text" value="${todayStr}" />
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="field-grid ${PRESETS[currentPreset].stamp ? "" : "hidden"}" id="phStampFields" style="margin-top:8px;">
-        <div class="field">
-          <label for="phStampName">Candidate Name</label>
-          <input id="phStampName" type="text" placeholder="e.g. RAHUL SHARMA" />
+      <div class="tool-col tool-sticky">
+        <div class="panel hidden" id="phResult">
+          <div class="step-label"><span class="step-num">3</span> Drag photo to frame &amp; save</div>
+          <div class="stat-bar" id="phStats"></div>
+          <div class="canvas-stage" id="phFrameStage" style="margin:12px 0;background:#E2E8F0;padding:12px;user-select:none;">
+            <img id="phPreview" alt="Resized output preview — drag to reposition crop" draggable="false" style="border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,0.12);cursor:grab;touch-action:none;" />
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="phZoom">Zoom (<span id="phZoomLbl">1.0×</span>) · Drag image above to move face</label>
+            <input id="phZoom" type="range" min="1" max="3" step="0.05" value="1" />
+          </div>
+          <div class="chip-row" style="margin-bottom:12px;">
+            <button type="button" class="chip" id="phAutoFaceBtn">🎯 Auto-Center Face (AI)</button>
+            <button type="button" class="chip" id="phRotateBtn">↻ Rotate 90°</button>
+            <button type="button" class="chip" id="phResetCrop">Reset</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-save" id="phSaveBtn">↓ Save JPG</button>
+            <button type="button" class="btn" id="phOtherBtn">Pick Another</button>
+          </div>
         </div>
-        <div class="field">
-          <label for="phStampDate">Photo Date</label>
-          <input id="phStampDate" type="text" value="${todayStr}" />
-        </div>
-      </div>
-    </div>
-
-    <div class="panel hidden" id="phResult">
-      <div class="step-label"><span class="step-num">3</span> Drag photo to frame &amp; save</div>
-      <div class="stat-bar" id="phStats"></div>
-      <div class="canvas-stage" id="phFrameStage" style="margin:12px 0;background:#E2E8F0;padding:12px;user-select:none;">
-        <img id="phPreview" alt="Resized output preview — drag to reposition crop" draggable="false" style="border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,0.12);cursor:grab;touch-action:none;" />
-      </div>
-      <div class="field-grid" style="margin-bottom:12px;align-items:end;">
-        <div class="field">
-          <label for="phZoom">Zoom (<span id="phZoomLbl">1.0×</span>) · Drag image above to move face</label>
-          <input id="phZoom" type="range" min="1" max="3" step="0.05" value="1" />
-        </div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
-          <button type="button" class="chip" id="phRotateBtn">↻ Rotate 90°</button>
-          <button type="button" class="chip" id="phResetCrop">Center Reset</button>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-save" id="phSaveBtn">↓ Save JPG</button>
-        <button type="button" class="btn" id="phOtherBtn">Pick Another</button>
       </div>
     </div>
   `;
@@ -312,6 +317,49 @@ export function renderPhotoTool(root, { preset } = {}) {
     clearTimeout(dragTimer);
     dragTimer = setTimeout(processPhoto, 45);
   });
+  root.querySelector("#phAutoFaceBtn").addEventListener("click", async () => {
+    if (!sourceImg) return;
+    const btn = root.querySelector("#phAutoFaceBtn");
+    btn.disabled = true;
+    btn.textContent = "Finding face...";
+    try {
+      const { detectFacesAI } = await import("./ai-models.js");
+      const faces = await detectFacesAI(sourceImg);
+      if (!faces.length) {
+        showToast("No face detected — drag manually to frame");
+      } else {
+        // Pick largest face & frame to passport head-and-shoulders ratio
+        faces.sort((a, b) => b.w * b.h - a.w * a.h);
+        const f = faces[0];
+        const iw = sourceImg.naturalWidth, ih = sourceImg.naturalHeight;
+        const outW = Number(wEl.value) || 413;
+        const outH = Number(hEl.value) || 531;
+        const baseScale = Math.max(outW / iw, outH / ih);
+        // Aim for face height ~ 44% of passport frame height
+        const targetZoom = Math.max(1.0, Math.min(2.6, (outH * 0.44) / Math.max(20, f.h * baseScale)));
+        zoom = Number(targetZoom.toFixed(2));
+        zoomEl.value = String(zoom);
+        zoomLbl.textContent = `${zoom}×`;
+        const scale = baseScale * zoom;
+        const dw = iw * scale, dh = ih * scale;
+        const maxShiftX = Math.max(1, (dw - outW) / 2);
+        const maxShiftY = Math.max(1, (dh - outH) / 2);
+        const faceCx = f.x + f.w / 2;
+        const faceCy = f.y + f.h * 0.56;
+        panX = Math.max(-1, Math.min(1, ((iw / 2 - faceCx) * scale) / maxShiftX));
+        panY = Math.max(-1, Math.min(1, ((ih / 2 - faceCy) * scale) / maxShiftY));
+        rotation = 0;
+        await processPhoto();
+        showToast("Face centered automatically!");
+      }
+    } catch {
+      showToast("Could not load Face AI — drag manually to frame");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🎯 Auto-Center Face (AI)";
+    }
+  });
+
   root.querySelector("#phRotateBtn").addEventListener("click", () => {
     rotation = (rotation + 90) % 360;
     panX = 0; panY = 0;

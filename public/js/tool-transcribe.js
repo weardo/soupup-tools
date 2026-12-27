@@ -76,107 +76,115 @@ export function renderTranscribeTool(root) {
       </div>
     </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">1</span> Pick a Reel, Short, video or voice note</div>
-      <div class="dropzone" id="trDrop">
-        <input type="file" accept="video/*,audio/*" aria-label="Choose video or audio to auto-caption offline" />
-        <div class="drop-ico" aria-hidden="true">🎬</div>
-        <div class="drop-title">Tap to pick MP4, MOV, WebM, MP3 or WAV</div>
-        <div class="drop-sub">Zero upload · Whisper AI (~40 MB) downloads once on click &amp; caches offline</div>
-      </div>
-      <div class="btn-row" style="margin-top:10px;">
-        <button type="button" class="btn" id="trRecBtn">🎤 Record Voice</button>
-        <button type="button" class="btn btn-danger hidden" id="trStopBtn">■ Stop Recording</button>
-      </div>
-    </div>
-
-    <div class="panel hidden" id="trWork">
-      <div class="step-label"><span class="step-num">2</span> Generate Timed Captions Offline</div>
-      <div class="field-grid" style="margin-bottom:12px;">
-        <div class="field">
-          <label for="trModel">Whisper AI Model (cached locally)</label>
-          <select id="trModel">
-            <option value="Xenova/whisper-tiny.en" selected>Fast English (~40 MB · best for phones)</option>
-            <option value="Xenova/whisper-tiny">Multilingual (~45 MB · Hindi/Nepali/99 langs)</option>
-          </select>
+    <div class="tool-split">
+      <div class="tool-col">
+        <div class="panel">
+          <div class="step-label"><span class="step-num">1</span> Pick a Reel, Short, video or voice note</div>
+          <div class="dropzone" id="trDrop">
+            <input type="file" accept="video/*,audio/*" aria-label="Choose video or audio to auto-caption offline" />
+            <div class="drop-ico" aria-hidden="true">🎬</div>
+            <div class="drop-title">Tap to pick MP4, MOV, WebM, MP3 or WAV</div>
+            <div class="drop-sub">Zero upload · Whisper AI (~40 MB) downloads once on click &amp; caches offline</div>
+          </div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button type="button" class="btn" id="trRecBtn">🎤 Record Voice</button>
+            <button type="button" class="btn btn-danger hidden" id="trStopBtn">■ Stop Recording</button>
+          </div>
         </div>
-        <div class="field">
-          <label for="trWordsPer">Caption Pace</label>
-          <select id="trWordsPer">
-            <option value="3" selected>3 words / line (Viral Reels)</option>
-            <option value="2">2 words / line (Fast Hormozi)</option>
-            <option value="5">5 words / line (YouTube)</option>
-            <option value="8">8 words / line (Cinema)</option>
-          </select>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-primary" id="trRunBtn" style="flex:1 1 200px;">✨ Auto-Transcribe With Offline AI</button>
-      </div>
-      <div id="trProgWrap" class="hidden" style="margin-top:10px;">
-        <div class="stat-bar" id="trStatus" style="margin-bottom:6px;">Initializing Whisper AI...</div>
-        <div style="height:8px;border-radius:99px;background:var(--soft);overflow:hidden;">
-          <div id="trBar" style="height:100%;width:5%;background:var(--primary);transition:width 0.15s;"></div>
-        </div>
-      </div>
-    </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">3</span> Pick Style, Live Preview &amp; Export Burned-In Video</div>
-
-      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:14px;">
-        <video id="trVid" playsinline class="hidden" style="display:none;"></video>
-        <audio id="trAud" controls class="hidden" style="width:100%;"></audio>
-        <canvas id="trPreview" width="540" height="540" style="width:min(380px,100%);border-radius:16px;border:1px solid var(--soft);background:#0F172A;cursor:pointer;"></canvas>
-        <div class="btn-row hidden" id="trVidControls" style="justify-content:center;">
-          <button type="button" class="chip" id="trPlayBtn">▶ Play Live Captioned Preview</button>
-          <button type="button" class="chip" id="trRestartBtn">⏮ 0:00</button>
+        <div class="panel hidden" id="trWork">
+          <div class="step-label"><span class="step-num">2</span> Generate Timed Captions Offline</div>
+          <div class="field-grid" style="margin-bottom:12px;">
+            <div class="field">
+              <label for="trModel">Whisper AI Model (cached locally)</label>
+              <select id="trModel">
+                <option value="Xenova/whisper-tiny.en" selected>Fast English (~40 MB · best for phones)</option>
+                <option value="Xenova/whisper-tiny">Multilingual (~45 MB · Hindi/Nepali/99 langs)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="trWordsPer">Caption Pace</label>
+              <select id="trWordsPer">
+                <option value="3" selected>3 words / line (Viral Reels)</option>
+                <option value="2">2 words / line (Fast Hormozi)</option>
+                <option value="5">5 words / line (YouTube)</option>
+                <option value="8">8 words / line (Cinema)</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="trRunBtn" style="flex:1 1 200px;">✨ Auto-Transcribe With Offline AI</button>
+          </div>
+          <div id="trProgWrap" class="hidden" style="margin-top:10px;">
+            <div class="stat-bar" id="trStatus" style="margin-bottom:6px;">Initializing Whisper AI...</div>
+            <div style="height:8px;border-radius:99px;background:var(--soft);overflow:hidden;">
+              <div id="trBar" style="height:100%;width:5%;background:var(--primary);transition:width 0.15s;"></div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="style-swatch-grid" id="trStyles" role="group" aria-label="12 trending caption styles" style="margin-bottom:14px;">
-        ${CAPTION_STYLES.map((s) => `
-          <button type="button" class="style-swatch ${s.id === activeStyleId ? "active" : ""}" aria-pressed="${s.id === activeStyleId}" data-st="${s.id}">
-            <span class="style-swatch-sample" style="${s.swatch}">${s.upper ? "VIRAL" : "Viral"}</span>
-            <span class="style-swatch-lbl">${s.name}</span>
-          </button>`).join("")}
-      </div>
+        <div class="panel">
+          <div class="step-label"><span class="step-num">3</span> Pick Style &amp; Edit Transcript</div>
+          <div class="style-swatch-grid" id="trStyles" role="group" aria-label="12 trending caption styles" style="margin-bottom:14px;">
+            ${CAPTION_STYLES.map((s) => `
+              <button type="button" class="style-swatch ${s.id === activeStyleId ? "active" : ""}" aria-pressed="${s.id === activeStyleId}" data-st="${s.id}">
+                <span class="style-swatch-sample" style="${s.swatch}">${s.upper ? "VIRAL" : "Viral"}</span>
+                <span class="style-swatch-lbl">${s.name}</span>
+              </button>`).join("")}
+          </div>
 
-      <div class="field-grid" style="margin-bottom:12px;">
-        <div class="field">
-          <label for="trPos">Vertical Position (<span id="trPosLbl">75%</span>)</label>
-          <input id="trPos" type="range" min="18" max="88" value="75" />
-        </div>
-        <div class="field">
-          <label for="trSize">Font Scale (<span id="trSizeLbl">100%</span>)</label>
-          <input id="trSize" type="range" min="65" max="145" value="100" />
+          <div class="field-grid" style="margin-bottom:12px;">
+            <div class="field">
+              <label for="trPos">Vertical Position (<span id="trPosLbl">75%</span>)</label>
+              <input id="trPos" type="range" min="18" max="88" value="75" />
+            </div>
+            <div class="field">
+              <label for="trSize">Font Scale (<span id="trSizeLbl">100%</span>)</label>
+              <input id="trSize" type="range" min="65" max="145" value="100" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="trText">Editable Caption Transcript</label>
+            <textarea id="trText" rows="4" style="font-size:14px;">Welcome to free offline captions. Pick any viral style you love.</textarea>
+          </div>
         </div>
       </div>
 
-      <div class="field" style="margin-bottom:14px;">
-        <label for="trText">Editable Caption Transcript</label>
-        <textarea id="trText" rows="4" style="font-size:14px;">Welcome to free offline captions. Pick any viral style you love.</textarea>
-      </div>
+      <div class="tool-col tool-sticky">
+        <div class="panel">
+          <div class="step-label"><span class="step-num">👁</span> Live Preview &amp; Export</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:14px;">
+            <video id="trVid" playsinline class="hidden" style="display:none;"></video>
+            <audio id="trAud" controls class="hidden" style="width:100%;"></audio>
+            <canvas id="trPreview" width="540" height="540" style="width:min(380px,100%);border-radius:16px;border:1px solid var(--soft);background:#0F172A;cursor:pointer;"></canvas>
+            <div class="btn-row hidden" id="trVidControls" style="justify-content:center;">
+              <button type="button" class="chip" id="trPlayBtn">▶ Play Live Captioned Preview</button>
+              <button type="button" class="chip" id="trRestartBtn">⏮ 0:00</button>
+            </div>
+          </div>
 
-      <div class="btn-row" style="margin-bottom:10px;">
-        <button type="button" class="btn btn-save hidden" id="trBurnBtn">🎬 Render &amp; Download Burned-In Video</button>
-        <button type="button" class="btn btn-primary" id="trSrtBtn">↓ .SRT Subtitles</button>
-        <button type="button" class="btn" id="trAssBtn">↓ Styled .ASS</button>
-        <button type="button" class="btn" id="trTxtBtn">↓ .TXT</button>
-        <button type="button" class="btn" id="trCopyBtn">📋 Copy</button>
-      </div>
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-save hidden" id="trBurnBtn">🎬 Render &amp; Download Burned-In Video</button>
+            <button type="button" class="btn btn-primary" id="trSrtBtn">↓ .SRT</button>
+            <button type="button" class="btn" id="trAssBtn">↓ .ASS</button>
+            <button type="button" class="btn" id="trTxtBtn">↓ .TXT</button>
+            <button type="button" class="btn" id="trCopyBtn">📋 Copy</button>
+          </div>
 
-      <div id="trBurnProgWrap" class="hidden" style="margin-top:10px;">
-        <div class="stat-bar" id="trBurnStat" style="margin-bottom:6px;">Burning captions onto video frames...</div>
-        <div style="height:8px;border-radius:99px;background:var(--soft);overflow:hidden;">
-          <div id="trBurnBar" style="height:100%;width:0%;background:var(--green);transition:width 0.12s;"></div>
+          <div id="trBurnProgWrap" class="hidden" style="margin-top:10px;">
+            <div class="stat-bar" id="trBurnStat" style="margin-bottom:6px;">Burning captions onto video frames...</div>
+            <div style="height:8px;border-radius:99px;background:var(--soft);overflow:hidden;">
+              <div id="trBurnBar" style="height:100%;width:0%;background:var(--green);transition:width 0.12s;"></div>
+            </div>
+          </div>
+
+          <div id="trBurnOut" class="hidden" style="margin-top:14px;padding:12px;border-radius:14px;background:var(--bg);">
+            <div class="stat-bar" id="trBurnInfo" style="margin-bottom:8px;background:#fff;"></div>
+            <video id="trBurnedVid" controls playsinline style="width:100%;max-height:360px;border-radius:12px;background:#0F172A;display:block;margin-bottom:10px;"></video>
+            <button type="button" class="btn btn-save" id="trBurnSaveBtn" style="width:100%;">↓ Save Captioned Video</button>
+          </div>
         </div>
-      </div>
-
-      <div id="trBurnOut" class="hidden" style="margin-top:14px;padding:12px;border-radius:14px;background:var(--bg);">
-        <div class="stat-bar" id="trBurnInfo" style="margin-bottom:8px;background:#fff;"></div>
-        <video id="trBurnedVid" controls playsinline style="width:100%;max-height:360px;border-radius:12px;background:#0F172A;display:block;margin-bottom:10px;"></video>
-        <button type="button" class="btn btn-save" id="trBurnSaveBtn" style="width:100%;">↓ Save Captioned Video</button>
       </div>
     </div>
   `;

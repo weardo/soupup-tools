@@ -75,25 +75,31 @@ export function renderQrTool(root) {
     stopCam();
     let kind = "url";
     body.innerHTML = `
-      <div class="panel">
-        <div class="step-label"><span class="step-num">1</span> What kind of QR?</div>
-        <div class="chip-row" id="qrKinds" style="margin-bottom:12px;">
-          <button type="button" class="chip active" data-k="url">🔗 Link</button>
-          <button type="button" class="chip" data-k="upi">💸 UPI Payment</button>
-          <button type="button" class="chip" data-k="wifi">📶 Wi-Fi</button>
-          <button type="button" class="chip" data-k="text">📝 Text</button>
+      <div class="tool-split">
+        <div class="tool-col">
+          <div class="panel">
+            <div class="step-label"><span class="step-num">1</span> What kind of QR?</div>
+            <div class="chip-row" id="qrKinds" style="margin-bottom:12px;">
+              <button type="button" class="chip active" data-k="url">🔗 Link</button>
+              <button type="button" class="chip" data-k="upi">💸 UPI Payment</button>
+              <button type="button" class="chip" data-k="wifi">📶 Wi-Fi</button>
+              <button type="button" class="chip" data-k="text">📝 Text</button>
+            </div>
+
+            <div id="qrInputs"></div>
+          </div>
         </div>
 
-        <div id="qrInputs"></div>
-      </div>
-
-      <div class="panel" id="qrOutPanel">
-        <div class="step-label"><span class="step-num">2</span> Permanent QR (never expires, zero tracking)</div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
-          <canvas id="qrCanvas" width="320" height="320" style="width:240px;height:240px;border-radius:14px;border:1px solid var(--soft);background:#fff;"></canvas>
-          <div class="btn-row" style="width:100%;">
-            <button type="button" class="btn btn-save" id="qrPngBtn">↓ Save PNG</button>
-            <button type="button" class="btn" id="qrSvgBtn">↓ Save SVG</button>
+        <div class="tool-col tool-sticky">
+          <div class="panel" id="qrOutPanel">
+            <div class="step-label"><span class="step-num">2</span> Permanent QR (never expires, zero tracking)</div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+              <canvas id="qrCanvas" width="320" height="320" style="width:240px;height:240px;border-radius:14px;border:1px solid var(--soft);background:#fff;"></canvas>
+              <div class="btn-row" style="width:100%;">
+                <button type="button" class="btn btn-save" id="qrPngBtn">↓ Save PNG</button>
+                <button type="button" class="btn" id="qrSvgBtn">↓ Save SVG</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -28,47 +28,64 @@ export function renderRedactTool(root) {
       </div>
     </div>
 
-    <div class="panel">
-      <div class="step-label"><span class="step-num">1</span> Pick a photo, screenshot, or PDF</div>
-      <div class="dropzone" id="rdDrop">
-        <input type="file" accept="image/*,application/pdf" aria-label="Choose a photo or PDF to redact" />
-        <div class="drop-ico" aria-hidden="true">🛡️</div>
-        <div class="drop-title">Tap to pick photo or PDF</div>
-        <div class="drop-sub">Aadhaar, PAN, Bank Statement, Screenshot · 100% offline</div>
+    <div class="tool-split">
+      <div class="tool-col">
+        <div class="panel">
+          <div class="step-label"><span class="step-num">1</span> Pick a photo, screenshot, or PDF</div>
+          <div class="dropzone" id="rdDrop">
+            <input type="file" accept="image/*,application/pdf" aria-label="Choose a photo or PDF to redact" />
+            <div class="drop-ico" aria-hidden="true">🛡️</div>
+            <div class="drop-title">Tap to pick photo or PDF</div>
+            <div class="drop-sub">Aadhaar, PAN, Bank Statement, Screenshot · 100% offline</div>
+          </div>
+        </div>
+
+        <div class="panel hidden" id="rdToolsPanel">
+          <div class="step-label"><span class="step-num">2</span> Brush or 1-Tap Local AI Auto-Hide</div>
+
+          <div id="rdMetaBar" class="stat-bar" style="margin-bottom:10px;"></div>
+
+          <div class="chip-row" style="margin-bottom:10px;">
+            <button type="button" class="chip active" aria-pressed="true" id="rdBlackBtn">⬛ Black Box</button>
+            <button type="button" class="chip" aria-pressed="false" id="rdBlurBtn">🌫️ Heavy Blur</button>
+            <button type="button" class="chip" id="rdUndoBtn">↩ Undo</button>
+            <button type="button" class="chip" id="rdClearBtn">Clear</button>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-primary" id="rdAutoFaceBtn" style="flex:1 1 160px;">🤖 Auto-Blur Faces (AI)</button>
+            <button type="button" class="btn" id="rdAutoPiiBtn" style="flex:1 1 160px;">🔍 Auto-Hide IDs/Phones</button>
+          </div>
+          <div id="rdAiStat" class="stat-bar hidden" style="margin-bottom:10px;"></div>
+
+          <div id="rdPageNav" class="btn-row hidden" style="margin-top:6px;flex-wrap:nowrap;justify-content:space-between;">
+            <button type="button" class="chip" id="rdPrev">← Prev</button>
+            <span id="rdPageLbl" style="font-weight:800;font-size:14px;white-space:nowrap;"></span>
+            <button type="button" class="chip" id="rdNext">Next →</button>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <div class="panel hidden" id="rdWork">
-      <div class="step-label"><span class="step-num">2</span> Drag across anything you want to hide</div>
+      <div class="tool-col tool-sticky">
+        <div class="panel hidden" id="rdWork">
+          <div class="step-label"><span class="step-num">3</span> Drag across anything to hide &amp; Save</div>
+          <div class="canvas-stage" style="background:#E2E8F0;padding:8px;">
+            <canvas id="rdCanvas" style="touch-action:none;cursor:crosshair;border-radius:8px;"></canvas>
+          </div>
 
-      <div id="rdMetaBar" class="stat-bar" style="margin-bottom:10px;"></div>
-
-      <div class="btn-row" style="margin-bottom:10px;">
-        <button type="button" class="chip active" aria-pressed="true" id="rdBlackBtn">⬛ Black Box</button>
-        <button type="button" class="chip" aria-pressed="false" id="rdBlurBtn">🌫️ Heavy Blur</button>
-        <button type="button" class="chip" id="rdUndoBtn">↩ Undo</button>
-        <button type="button" class="chip" id="rdClearBtn">Clear</button>
-      </div>
-
-      <div id="rdPageNav" class="btn-row hidden" style="margin-bottom:10px;flex-wrap:nowrap;justify-content:space-between;">
-        <button type="button" class="chip" id="rdPrev">← Prev</button>
-        <span id="rdPageLbl" style="font-weight:800;font-size:14px;white-space:nowrap;"></span>
-        <button type="button" class="chip" id="rdNext">Next →</button>
-      </div>
-
-      <div class="canvas-stage" style="background:#E2E8F0;padding:8px;">
-        <canvas id="rdCanvas" style="touch-action:none;cursor:crosshair;border-radius:8px;"></canvas>
-      </div>
-
-      <div class="btn-row" style="margin-top:14px;">
-        <button type="button" class="btn btn-save" id="rdSaveBtn">↓ Save Permanently Redacted File</button>
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="button" class="btn btn-save" id="rdSaveBtn">↓ Save Permanently Redacted File</button>
+          </div>
+        </div>
       </div>
     </div>
   `;
 
   const drop = root.querySelector("#rdDrop");
+  const toolsPanel = root.querySelector("#rdToolsPanel");
   const work = root.querySelector("#rdWork");
   const metaBar = root.querySelector("#rdMetaBar");
+  const aiStat = root.querySelector("#rdAiStat");
   const canvas = root.querySelector("#rdCanvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const pageNav = root.querySelector("#rdPageNav");
@@ -200,9 +217,79 @@ export function renderRedactTool(root) {
       }
     }
 
+    toolsPanel.classList.remove("hidden");
     work.classList.remove("hidden");
+    aiStat.classList.add("hidden");
     updatePageUI();
-    showToast("Drag over private info to hide it");
+    showToast("Drag over private info or tap Auto-Blur Faces / Auto-Hide IDs");
+  });
+
+  // 1-Tap AI Face Auto-Blur (230 KB MediaPipe BlazeFace, lazy-loaded!)
+  root.querySelector("#rdAutoFaceBtn").addEventListener("click", async () => {
+    const p = pages[pageIdx];
+    if (!p) return;
+    const btn = root.querySelector("#rdAutoFaceBtn");
+    btn.disabled = true;
+    aiStat.classList.remove("hidden");
+    aiStat.textContent = "Loading tiny Face AI (~230 KB)...";
+    try {
+      const { detectFacesAI } = await import("./ai-models.js");
+      const faces = await detectFacesAI(p.img, ({ text }) => { aiStat.textContent = text; });
+      if (!faces.length) {
+        aiStat.innerHTML = `<span class="badge warn">No faces found on this page</span><span>Drag manually to hide any area</span>`;
+      } else {
+        for (const f of faces) {
+          const pad = Math.round(f.w * 0.14);
+          p.boxes.push({ x: Math.max(0, f.x - pad), y: Math.max(0, f.y - pad), w: f.w + pad * 2, h: f.h + pad * 2, mode: "blur" });
+        }
+        drawPage(pageIdx);
+        aiStat.innerHTML = `<span class="badge ok">✓ Blurred ${faces.length} face${faces.length > 1 ? "s" : ""}</span><span>Tap Undo if needed</span>`;
+        showToast(`Auto-blurred ${faces.length} face(s)!`);
+      }
+    } catch (err) {
+      aiStat.innerHTML = `<span class="badge bad">⚠ ${err.message || "Face AI failed to load"}</span>`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // 1-Tap OCR Auto-Hide Sensitive Numbers (Aadhaar, PAN, Phone, Card, Email)
+  root.querySelector("#rdAutoPiiBtn").addEventListener("click", async () => {
+    const p = pages[pageIdx];
+    if (!p) return;
+    const btn = root.querySelector("#rdAutoPiiBtn");
+    btn.disabled = true;
+    aiStat.classList.remove("hidden");
+    aiStat.textContent = "Scanning page locally for phones, emails, PAN & Aadhaar...";
+    try {
+      const { loadTesseractAI } = await import("./ai-models.js");
+      const Tesseract = await loadTesseractAI();
+      const res = await Tesseract.recognize(p.img, "eng", {
+        logger: (m) => { if (m.status) aiStat.textContent = `Local PII scan: ${m.status} (${Math.round((m.progress || 0) * 100)}%)`; },
+      });
+      const words = res?.data?.words || [];
+      const piiRe = /^([A-Z]{5}\d{4}[A-Z]|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\+?\d[\d\s-]{8,16}\d|\d{4,})$/;
+      let count = 0;
+      for (const wd of words) {
+        const clean = String(wd.text || "").replace(/[,:;()]/g, "").trim();
+        if (clean.length >= 4 && (piiRe.test(clean) || /\d{4}/.test(clean))) {
+          const bb = wd.bbox;
+          if (bb && bb.x1 > bb.x0) {
+            p.boxes.push({ x: Math.max(0, bb.x0 - 4), y: Math.max(0, bb.y0 - 3), w: bb.x1 - bb.x0 + 8, h: bb.y1 - bb.y0 + 6, mode: "black" });
+            count++;
+          }
+        }
+      }
+      drawPage(pageIdx);
+      aiStat.innerHTML = count
+        ? `<span class="badge ok">✓ Auto-hid ${count} number/ID block${count > 1 ? "s" : ""}</span><span>Review preview &amp; tap Undo if over-redacted</span>`
+        : `<span class="badge warn">No IDs/phones auto-matched</span><span>Drag manually over sensitive text</span>`;
+      if (count) showToast(`Auto-hid ${count} sensitive block(s)!`);
+    } catch (err) {
+      aiStat.innerHTML = `<span class="badge bad">⚠ ${err.message || "OCR PII scan failed"}</span>`;
+    } finally {
+      btn.disabled = false;
+    }
   });
 
   const setMode = (m) => {
